@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Data Analytics — Final Exam Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-eyebrow">CMP-SC 4350/7350</div>
+      <h1>Big Data Analytics</h1>
+      <p class="subtitle">Units 6, 7 &amp; 8 — Final Exam Review</p>
+      <div class="header-pills">
+        <span class="header-pill pill-6">Unit 6: Supervised</span>
+        <span class="header-pill pill-7">Unit 7: Unsupervised</span>
+        <span class="header-pill pill-8">Unit 8: Distributed</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn tab-btn--active" data-target="flashcards" role="tab" aria-selected="true">
+      <span class="tab-icon">🃏</span> Flashcards
+    </button>
+    <button class="tab-btn" data-target="quiz" role="tab" aria-selected="false">
+      <span class="tab-icon">📝</span> Practice Test
+    </button>
+    <button class="tab-btn" data-target="guide" role="tab" aria-selected="false">
+      <span class="tab-icon">📖</span> Study Guide
+    </button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- FLASHCARDS SECTION -->
+    <section id="flashcards" class="section section--active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Flashcards</h2>
+          <p class="section-hint">Click a card to flip it. Use arrow keys or buttons to navigate.</p>
+        </div>
+      </div>
+      <div class="unit-filter" role="group" aria-label="Filter by unit">
+        <button class="filter-btn filter-btn--active" data-unit="all">All Units</button>
+        <button class="filter-btn filter-btn--6" data-unit="6">Unit 6</button>
+        <button class="filter-btn filter-btn--7" data-unit="7">Unit 7</button>
+        <button class="filter-btn filter-btn--8" data-unit="8">Unit 8</button>
+      </div>
+      <p class="card-counter" id="card-counter">Card 1 of 42</p>
+      <div class="flashcard-wrapper">
+        <div class="flashcard" id="flashcard" tabindex="0" aria-label="Flashcard, click to flip">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="card-unit-badge" id="card-unit-badge">Unit 6</span>
+              <p id="card-question">Loading...</p>
+              <span class="flip-hint">tap to reveal answer</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="back-label">Answer</span>
+              <p id="card-answer">Loading...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-controls">
+        <button class="btn btn--ghost" id="prev-card">← Prev</button>
+        <button class="btn btn--flip" id="flip-card">Flip Card</button>
+        <button class="btn btn--ghost" id="next-card">Next →</button>
+      </div>
+    </section>
+
+    <!-- PRACTICE TEST SECTION -->
+    <section id="quiz" class="section" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Practice Test</h2>
+        </div>
+      </div>
+
+      <!-- Quiz Start Screen -->
+      <div id="quiz-start">
+        <p class="section-hint">Questions are shuffled every attempt. Pick a unit or test everything at once.</p>
+        <div class="unit-filter" role="group" aria-label="Select quiz unit">
+          <button class="filter-btn filter-btn--active" data-quiz-unit="all">All Units</button>
+          <button class="filter-btn filter-btn--6" data-quiz-unit="6">Unit 6</button>
+          <button class="filter-btn filter-btn--7" data-quiz-unit="7">Unit 7</button>
+          <button class="filter-btn filter-btn--8" data-quiz-unit="8">Unit 8</button>
+        </div>
+        <button class="btn btn--primary btn--large" id="start-quiz-btn">Start Quiz →</button>
+      </div>
+
+      <!-- Quiz In-Progress Screen -->
+      <div id="quiz-active" class="hidden">
+        <div class="quiz-progress-bar-wrapper">
+          <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+        </div>
+        <p class="quiz-progress-label" id="quiz-progress-label">Question 1 of 20</p>
+        <div class="quiz-question-card">
+          <p class="quiz-question-text" id="quiz-question-text"></p>
+          <div class="quiz-choices" id="quiz-choices"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+          <div class="quiz-btn-row">
+            <button class="btn btn--primary" id="quiz-submit-btn">Submit Answer</button>
+            <button class="btn btn--secondary hidden" id="quiz-next-btn">Next Question →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Results Screen -->
+      <div id="quiz-results" class="hidden">
+        <div class="results-card">
+          <div class="results-trophy" id="results-trophy">🎉</div>
+          <h3>Quiz Complete!</h3>
+          <p class="results-score" id="results-score"></p>
+          <p class="results-message" id="results-message"></p>
+          <button class="btn btn--primary btn--large" id="retry-btn">Try Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY GUIDE SECTION -->
+    <section id="guide" class="section" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Study Guide</h2>
+          <p class="section-hint">Click any topic in the sidebar to jump straight to it.</p>
+        </div>
+        <div class="guide-controls">
+          <button class="btn btn--ghost btn--small" id="expand-all-btn">Expand All</button>
+          <button class="btn btn--ghost btn--small" id="collapse-all-btn">Collapse All</button>
+        </div>
+      </div>
+      <div class="guide-layout">
+        <aside class="guide-sidebar" id="guide-sidebar">
+          <div class="guide-sidebar-inner" id="guide-sidebar-inner"></div>
+        </aside>
+        <div class="guide-main" id="guide-content"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
